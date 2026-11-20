@@ -75,6 +75,7 @@ public final class LightsClient {
                     return Glow.of(stack, type, tick, entity == null ? 0 : entity.getId() * 31) != null ? 1.0f : 0.0f;
                 });
             }
+            net.minecraft.client.gui.screens.MenuScreens.register(LightItems.HOLDER_MENU.get(), HolderScreen::new);
             ClientBeams.register();
             CuriosRendererRegistry.register(LightItems.HEADLAMP.get(), WornRenderer::new);
             CuriosRendererRegistry.register(LightItems.LAMP.get(), WornRenderer::new);

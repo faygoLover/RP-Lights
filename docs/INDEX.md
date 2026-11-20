@@ -1,10 +1,10 @@
 # RP Lights — указатель кода
 
-Создано `python _family/tools/mapgen.py`, версия мода 0.2.5-1.20.1-forge.
+Создано `python _family/tools/mapgen.py`, версия мода 0.2.6-1.20.1-forge.
 **Руками не править**: пересоздаётся скриптом. Смысл, потоки работы и рецепты — в `docs/MAP.md`.
 Разбор по шаблонам, без компиляции: необычно оформленная регистрация может отсутствовать в списках.
 
-Всего: 37 файлов, 4032 строк Java.
+Всего: 39 файлов, 4195 строк Java.
 
 ## 1. Пакеты
 
@@ -12,17 +12,18 @@
 |---|---:|---:|
 | `faygolover.rplights` | 2 | 119 |
 | `faygolover.rplights.block` | 4 | 502 |
-| `faygolover.rplights.client` | 7 | 891 |
+| `faygolover.rplights.client` | 8 | 933 |
 | `faygolover.rplights.compat` | 1 | 12 |
 | `faygolover.rplights.gametest` | 1 | 187 |
 | `faygolover.rplights.ink` | 2 | 230 |
-| `faygolover.rplights.item` | 8 | 738 |
+| `faygolover.rplights.item` | 8 | 686 |
 | `faygolover.rplights.light` | 5 | 772 |
+| `faygolover.rplights.menu` | 1 | 168 |
 | `faygolover.rplights.mixin` | 1 | 23 |
 | `faygolover.rplights.mixin.client` | 2 | 35 |
 | `faygolover.rplights.net` | 1 | 78 |
 | `faygolover.rplights.recipe` | 1 | 138 |
-| `faygolover.rplights.registry` | 1 | 122 |
+| `faygolover.rplights.registry` | 1 | 127 |
 | `faygolover.rplights.server` | 1 | 185 |
 
 ## 2. Классы
@@ -40,9 +41,10 @@
 ### `faygolover.rplights.client`
 - `ClientBeams`, 171 — Лучи фонарей RP Lights в этом кадре: у игроков ближе 72 блоков — в руках, на голове, на груди, на поясе.
 - `Glare`, 112 — Ослепление: чужой фонарь светит тебе в глаза (ты в его луче и смотришь на лампу, стены между вами нет) — экран заливает светом его цвета; сильнее близко, у оси луча и когда смотришь прямо на лампу.
+- `HolderScreen`, 41 — Окно пенала и кольца: простая серая панель с ячейками.
 - `InkClient`, 227 — Чернила у клиента: точки чанков с сервера.
 - `InkRenderTypes`, 29 — Слои чернил: обычные — как краска (свет мира, полупрозрачно), УФ — светятся (складываются со светом).
-- `LightsClient`, 103 — Клиент: модель «горит», клавиша надетого фонаря, лучи для FL Render, экранный проход, подсказка фонаря SA, надетое на игроке (WornRenderer), ослепление (Glare), невидимые чернила в УФ (InkClient).
+- `LightsClient`, 104 — Клиент: модель «горит», клавиша надетого фонаря, лучи для FL Render, экранный проход, подсказка фонаря SA, надетое на игроке (WornRenderer), ослепление (Glare), невидимые чернила в УФ (InkClient).
 - `ScreenFlash`, 166 — Экранный проход фонарей RP Lights — как у фонаря SA (и его копии в RP Fixes): осветляет пиксели в конусе по глубине кадра, но у каждого луча свой цвет и форма, лампа светит вокруг.
 - `WornRenderer`, 83 — Надетое на игроке (Curios): налобный — ремешок вокруг головы и лампа на лбу; на груди — лямки и лампа; «Летучая мышь» — висит на поясе справа спереди и чуть качается.
 
@@ -60,7 +62,7 @@
 - `AccumulatorItem`, 33 — Аккумулятор: 70 % обычной батарейки, заряжается в зарядном устройстве, изнашивается.
 - `DynamoItem`, 90 — Динамо-фонарик «жучок»: каждый жим (ПКМ) добавляет несколько секунд света, запас ограничен; яркость — по запасу, к концу желтеет.
 - `DynamoSqueeze`, 23 — Время последнего жима динамо у своего игрока — для подёргивания руки (клиент).
-- `HolderItem`, 208 — Пенал для маркеров и кольцо для ХИС: хранит только подходящие предметы (по правилу accepts), всего не больше capacity штук.
+- `HolderItem`, 156 — Пенал для маркеров и кольцо для ХИС: мини-инвентарь на несколько ячеек.
 - `InkToolItem`, 147 — Маркеры и губка: держишь ПКМ и ведёшь по блоку.
 - `LampItem`, 86 — Керосиновая лампа «Летучая мышь»: светит вокруг, носится в руке или на поясе (слот Curios «пояс»).
 - `LightItem`, 73 — Фонарь на батарейках: ПКМ — щелчок выключателем, Shift+ПКМ — батарейки / лампочка / режим (LightActions).
@@ -72,6 +74,9 @@
 - `LightActions`, 203 — Действия игрока с фонарём (сервер): включить, поменять батарейки, лампочку, керосин, режим.
 - `LightType` (enum), 89 — Виды света: питание, как садится, луч.
 - `Lights`, 210 — Состояние фонаря в NBT — общее для своих предметов и фонаря Survivor's Arsenal.
+
+### `faygolover.rplights.menu`
+- `HolderMenu`, 168 — Окно пенала и кольца: ячейки хранилища сверху, инвентарь игрока снизу.
 
 ### `faygolover.rplights.mixin`
 - `SaModeMixin`, 23 — Survivor's Arsenal 1.0.0: у фонаря есть ближний свет (20 блоков, 0.62), но isHighMode всегда true.
@@ -87,12 +92,12 @@
 - `LightRecipe`, 138 — Обслуживание фонаря в верстаке: фонарь + полный комплект батареек (обычных или аккумуляторов) — поменять батарейки; фонарь один — вынуть батарейки; ручной фонарь + лампочка — вкрутить новую; лампа + ведро керосина — заправить (вед…
 
 ### `faygolover.rplights.registry`
-- `LightItems`, 122 — *без описания*
+- `LightItems`, 127 — *без описания*
 
 ### `faygolover.rplights.server`
 - `LightTicker`, 185 — Сервер.
 
-Классов без описания: 1 из 37.
+Классов без описания: 1 из 39.
 
 ## 3. Подписки на события
 
@@ -151,4 +156,4 @@
 
 ## 10. Зарегистрированные id
 
-- `faygolover/rplights/registry/LightItems.java` (19): `hand_lantern` `old_flashlight` `headlamp` `uv_flashlight` `rgb_flashlight` `dynamo_flashlight` `hurricane_lamp` `uv_marker` `ink_sponge` `marker_` `marker_case` `glow_ring` `accumulator` `bulb` `burnt_bulb` `battery_tester` `charger` `light_service` `lights`
+- `faygolover/rplights/registry/LightItems.java` (20): `hand_lantern` `old_flashlight` `headlamp` `uv_flashlight` `rgb_flashlight` `dynamo_flashlight` `hurricane_lamp` `uv_marker` `ink_sponge` `marker_` `holder` `marker_case` `glow_ring` `accumulator` `bulb` `burnt_bulb` `battery_tester` `charger` `light_service` `lights`
