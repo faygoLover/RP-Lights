@@ -47,7 +47,7 @@ public final class LightsConfig {
         b.push("dynamo");
         DYNAMO_SQUEEZE_TICKS = b.comment("Сколько тиков света даёт один жим.").defineInRange("squeeze_ticks", 80, 1, 2400);
         DYNAMO_MAX_TICKS = b.comment("Самый большой запас света в тиках.").defineInRange("max_ticks", 400, 1, 24000);
-        DYNAMO_STAMINA = b.comment("Выносливость RP Stamina за жим (обычный максимум — 1000).").defineInRange("stamina", 5.0, 0.0, 1000.0);
+        DYNAMO_STAMINA = b.comment("Выносливость RP Stamina за жим (обычный максимум — 1000).").defineInRange("stamina", 1.5, 0.0, 1000.0);
         b.pop();
 
         b.push("loot");
