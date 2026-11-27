@@ -85,9 +85,9 @@ public final class LightItems {
     /** Пенал для маркеров (и УФ-маркера): 5 ячеек, только они. */
     public static final RegistryObject<Item> MARKER_CASE = ITEMS.register("marker_case",
             () -> new HolderItem(one(), "marker_case", 5, 5, s -> s.getItem() instanceof InkToolItem t && !t.sponge()));
-    /** Кольцо для ХИС мода Glow Sticks: до 30 штук любых цветов, только они. */
+    /** Кольцо для ХИС мода Glow Sticks: до 60 штук любых цветов, только они. */
     public static final RegistryObject<Item> GLOW_RING = ITEMS.register("glow_ring",
-            () -> new HolderItem(one(), "glow_ring", 10, 30, s -> {
+            () -> new HolderItem(one(), "glow_ring", 10, 60, s -> {
                 net.minecraft.resources.ResourceLocation k = ForgeRegistries.ITEMS.getKey(s.getItem());
                 return k != null && k.getNamespace().equals("glow_sticks") && k.getPath().startsWith("glow_stick_");
             }));

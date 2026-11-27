@@ -20,7 +20,7 @@
   "item.rplights.marker_case": "Пенал для маркеров",
   "item.rplights.marker_case.desc": "Только маркеры: 5 ячеек.",
   "item.rplights.glow_ring": "Кольцо для ХИС",
-  "item.rplights.glow_ring.desc": "Только химические источники света (Glow Sticks): 10 ячеек, всего до 30 штук.",
+  "item.rplights.glow_ring.desc": "Только ХИС. 10 ячеек, всего до 60 штук",
   "rplights.holder.fill": "Внутри: %s / %s",
   "rplights.holder.how": "ПКМ — открыть и достать, что нужно.",
   "item.rplights.uv_marker": "УФ-маркер",

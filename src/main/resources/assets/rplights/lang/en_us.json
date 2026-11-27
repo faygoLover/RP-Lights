@@ -20,7 +20,7 @@
   "item.rplights.marker_case": "Marker Case",
   "item.rplights.marker_case.desc": "Markers only: 5 slots.",
   "item.rplights.glow_ring": "Glow Stick Ring",
-  "item.rplights.glow_ring.desc": "Glow Sticks only: 10 slots, up to 30 in total.",
+  "item.rplights.glow_ring.desc": "Glow Sticks only: 10 slots, up to 60 in total.",
   "rplights.holder.fill": "Inside: %s / %s",
   "rplights.holder.how": "Right-click to open and take what you need.",
   "item.rplights.uv_marker": "UV Marker",

@@ -43,7 +43,7 @@ Curios «голова», «тело», «пояс» (`Worn.first`) → `light(�
 |---|---|---|
 | `rplights` | вход, конфиг | `RpLights`, `LightsConfig` |
 | `light` | состояние фонаря, батарейки, виды света, действия | `Lights`, `LightType`, `Cells`, `Glow`, `LightActions` |
-| `item` | предметы | `LightItem` (на батарейках), `LampItem`, `DynamoItem`, `AccumulatorItem`, `TesterItem`, `InkToolItem`, `HolderItem` (пенал маркеров: 5 ячеек; кольцо ХИС Glow Sticks: 10 ячеек, всего до 30; ПКМ открывает мини-инвентарь `menu/HolderMenu` + `client/HolderScreen`; NBT `Held`, у стопки номер `Slot`) |
+| `item` | предметы | `LightItem` (на батарейках), `LampItem`, `DynamoItem`, `AccumulatorItem`, `TesterItem`, `InkToolItem`, `HolderItem` (пенал маркеров: 5 ячеек; кольцо ХИС Glow Sticks: 10 ячеек, всего до 60; ПКМ открывает мини-инвентарь `menu/HolderMenu` + `client/HolderScreen`; NBT `Held`, у стопки номер `Slot`) |
 | `block` | поставленная лампа, зарядное устройство | `LampBlock`, `ChargerBlock` и их блок-сущности |
 | `server` | тик сервера | `LightTicker` |
 | `ink` | чернила на блоках | `InkData`, `InkEvents` |
