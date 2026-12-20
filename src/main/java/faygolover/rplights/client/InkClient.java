@@ -6,6 +6,7 @@ import faygolover.flrender.api.LightBeams;
 import faygolover.flrender.render.LatePass;
 import faygolover.rplights.ink.InkData;
 import faygolover.rplights.light.LightType;
+import it.unimi.dsi.fastutil.ints.Int2ByteMaps;
 import it.unimi.dsi.fastutil.ints.Int2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
@@ -106,7 +107,7 @@ public final class InkClient {
             for (int cz = cz0; cz <= cz1; cz++) {
                 Int2ByteOpenHashMap dots = CHUNKS.get(ChunkPos.asLong(cx, cz));
                 if (dots == null) continue;
-                for (var en : dots.int2ByteEntrySet()) {
+                for (var en : Int2ByteMaps.fastIterable(dots)) {
                     int kind = en.getByteValue();
                     if (kind <= InkData.UV || kind > PAINT.length) continue;
                     int k = en.getIntKey();
@@ -135,7 +136,7 @@ public final class InkClient {
                 for (int cz = cz0; cz <= cz1; cz++) {
                     Int2ByteOpenHashMap dots = CHUNKS.get(ChunkPos.asLong(cx, cz));
                     if (dots == null) continue;
-                    for (var en : dots.int2ByteEntrySet()) {
+                    for (var en : Int2ByteMaps.fastIterable(dots)) {
                         if (en.getByteValue() != InkData.UV) continue;
                         int k = en.getIntKey();
                         BlockPos pos = InkData.pos(k, cx, cz);
@@ -196,31 +197,33 @@ public final class InkClient {
         float eps = (float) (0.003 + dist * 0.0006);
         float x = pos.getX(), y = pos.getY(), z = pos.getZ();
         float off = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1.0f + eps : -eps;
-        float[][] p = new float[4][];
+        // Без массивов на грань: вызывается для каждой точки каждый кадр.
         switch (face.getAxis()) {
             case Y -> {
-                p[0] = new float[]{x + a0, y + off, z + b0};
-                p[1] = new float[]{x + a1, y + off, z + b0};
-                p[2] = new float[]{x + a1, y + off, z + b1};
-                p[3] = new float[]{x + a0, y + off, z + b1};
+                vert(vc, m, x + a0, y + off, z + b0, r, g, b, a, light);
+                vert(vc, m, x + a1, y + off, z + b0, r, g, b, a, light);
+                vert(vc, m, x + a1, y + off, z + b1, r, g, b, a, light);
+                vert(vc, m, x + a0, y + off, z + b1, r, g, b, a, light);
             }
             case Z -> {
-                p[0] = new float[]{x + a0, y + b0, z + off};
-                p[1] = new float[]{x + a1, y + b0, z + off};
-                p[2] = new float[]{x + a1, y + b1, z + off};
-                p[3] = new float[]{x + a0, y + b1, z + off};
+                vert(vc, m, x + a0, y + b0, z + off, r, g, b, a, light);
+                vert(vc, m, x + a1, y + b0, z + off, r, g, b, a, light);
+                vert(vc, m, x + a1, y + b1, z + off, r, g, b, a, light);
+                vert(vc, m, x + a0, y + b1, z + off, r, g, b, a, light);
             }
             default -> {
-                p[0] = new float[]{x + off, y + b0, z + a0};
-                p[1] = new float[]{x + off, y + b0, z + a1};
-                p[2] = new float[]{x + off, y + b1, z + a1};
-                p[3] = new float[]{x + off, y + b1, z + a0};
+                vert(vc, m, x + off, y + b0, z + a0, r, g, b, a, light);
+                vert(vc, m, x + off, y + b0, z + a1, r, g, b, a, light);
+                vert(vc, m, x + off, y + b1, z + a1, r, g, b, a, light);
+                vert(vc, m, x + off, y + b1, z + a0, r, g, b, a, light);
             }
         }
-        for (int i = 0; i < 4; i++) {
-            VertexConsumer c = vc.vertex(m, p[i][0], p[i][1], p[i][2]).color(r, g, b, a);
-            if (light >= 0) c.uv2(light);
-            c.endVertex();
-        }
+    }
+
+    private static void vert(VertexConsumer vc, Matrix4f m, float x, float y, float z,
+                             float r, float g, float b, float a, int light) {
+        VertexConsumer c = vc.vertex(m, x, y, z).color(r, g, b, a);
+        if (light >= 0) c.uv2(light);
+        c.endVertex();
     }
 }
