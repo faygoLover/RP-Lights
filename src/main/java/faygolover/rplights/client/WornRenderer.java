@@ -57,6 +57,10 @@ public final class WornRenderer implements ICurioRenderer {
         ps.pushPose();
         if (type == LightType.HEADLAMP && (CuriosCompat.HEAD.equals(id) || CuriosCompat.BODY.equals(id))) {
             boolean head = CuriosCompat.HEAD.equals(id);
+            if (head && (!hm.head.visible || hm.head.skipDraw)) {
+                ps.popPose();
+                return;
+            }
             boolean on = Glow.of(stack, type, tick, e.getId() * 31 + (head ? 2 : 3)) != null;
             (head ? hm.head : hm.body).translateAndRotate(ps);
             ps.mulPose(Axis.ZP.rotationDegrees(180.0f));
